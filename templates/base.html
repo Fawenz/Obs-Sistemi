@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}OBS{% endblock %} | ÜniOBS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ══ Sol Sidebar ══ -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="sb-logo-icon">🎓</div>
+      <div class="sb-logo-text">
+        <span class="sb-name">ÜniOBS</span>
+        <span class="sb-sub">Akademik Sistem</span>
+      </div>
+    </div>
+
+    <!-- Kullanıcı Bilgisi -->
+    <div class="sidebar-user">
+      <div class="sb-avatar">{{ session.name[0] | upper }}</div>
+      <div class="sb-user-info">
+        <div class="sb-user-name">{{ session.name }}</div>
+        <span class="sb-user-role">
+          {% if session.role == 'student' %}👤 Öğrenci
+          {% elif session.role == 'teacher' %}🎓 Akademisyen
+          {% else %}⚙️ Admin{% endif %}
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigasyon -->
+    <nav class="sidebar-nav">
+      <div class="sb-nav-label">Menü</div>
+      {% block sidebar_nav %}{% endblock %}
+    </nav>
+
+    <!-- Alt: Dönem + Çıkış -->
+    <div class="sidebar-footer">
+      <div class="sb-semester">
+        <span class="sb-semester-dot"></span>
+        2024–2025 Bahar
+      </div>
+      <a href="/logout" class="sb-logout">
+        <span>🚪</span>
+        <span>Çıkış Yap</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ══ Ana İçerik ══ -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="page-title">
+        <h1>{% block page_title %}Panel{% endblock %}</h1>
+        <p>{% block page_subtitle %}{% endblock %}</p>
+      </div>
+      <div class="topbar-right">
+        {% block topbar_extra %}{% endblock %}
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="alert {% if 'hata' in msg|lower or 'mevcut' in msg|lower or 'kayıtlı' in msg|lower %}alert-error{% else %}alert-success{% endif %}" style="margin-bottom:1.2rem;">
+            {% if 'hata' in msg|lower or 'mevcut' in msg|lower or 'kayıtlı' in msg|lower %}⚠️{% else %}✅{% endif %}
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+</body>
+</html>

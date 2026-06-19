@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block title %}Öğrenci Paneli{% endblock %}
+{% block page_title %}Hoş Geldiniz 👋{% endblock %}
+{% block page_subtitle %}{{ session.name }} — Akademik dönem özetiniz{% endblock %}
+
+{% block sidebar_nav %}
+<a href="/student" class="nav-item active"><span class="icon">📚</span><span class="nav-label-text">Derslerim & Notlarım</span></a>
+{% endblock %}
+
+{% block content %}
+
+<!-- İstatistik Kartları -->
+<div class="stats-grid">
+  <div class="stat-card gold-accent anim-up d1">
+    <div class="stat-top"><div class="stat-icon gold">📚</div></div>
+    <div class="stat-info">
+      <div class="value">{{ courses | length }}</div>
+      <div class="label">Toplam Ders</div>
+    </div>
+  </div>
+
+  <div class="stat-card green-accent anim-up d2">
+    <div class="stat-top"><div class="stat-icon green">✅</div></div>
+    <div class="stat-info">
+      {% set passed = [] %}
+      {% for c in courses %}{% if c.ortalama and c.ortalama >= 60 %}{% set _ = passed.append(1) %}{% endif %}{% endfor %}
+      <div class="value">{{ passed | length }}</div>
+      <div class="label">Geçilen Ders</div>
+    </div>
+  </div>
+
+  <div class="stat-card blue-accent anim-up d3">
+    <div class="stat-top"><div class="stat-icon blue">🎯</div></div>
+    <div class="stat-info">
+      <div class="value" style="font-size:1.6rem;">{{ gno }}</div>
+      <div class="label">GNO (4'lük Sistem)</div>
+    </div>
+  </div>
+
+  <div class="stat-card blue-accent anim-up d4" style="--card-accent:#4f46e5;">
+    <div class="stat-top"><div class="stat-icon blue">📋</div></div>
+    <div class="stat-info">
+      <div class="value">{{ toplam_kredi }}</div>
+      <div class="label">Toplam Kredi</div>
+    </div>
+  </div>
+
+  <div class="stat-card red-accent anim-up d5">
+    <div class="stat-top"><div class="stat-icon red">⚠️</div></div>
+    <div class="stat-info">
+      <div class="value">{{ courses | sum(attribute='absence') }}</div>
+      <div class="label">Toplam Devamsızlık</div>
+    </div>
+  </div>
+</div>
+
+<!-- Devamsızlık Uyarı Bannerleri -->
+{% set danger_courses = [] %}
+{% set warn_courses = [] %}
+{% for c in courses %}
+  {% if c.absence >= 7 %}{% set _ = danger_courses.append(c) %}
+  {% elif c.absence >= 4 %}{% set _ = warn_courses.append(c) %}{% endif %}
+{% endfor %}
+
+{% if danger_courses %}
+<div class="absence-alert absence-danger anim-up d2">
+  <div class="abs-alert-icon">🚫</div>
+  <div class="abs-alert-body">
+    <strong>Devamsızlık Sınırı Aşıldı!</strong>
+    <span>Aşağıdaki derslerde devamsızlık hakkınızı (<b>7 gün</b>) doldurdunuz. Dersten <b>başarısız</b> sayılabilirsiniz:</span>
+    <div class="abs-course-tags">
+      {% for c in danger_courses %}
+        <span class="abs-tag abs-tag-danger">{{ c.code }} — {{ c.absence }} gün</span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% if warn_courses %}
+<div class="absence-alert absence-warn anim-up d3">
+  <div class="abs-alert-icon">⚠️</div>
+  <div class="abs-alert-body">
+    <strong>Devamsızlık Uyarısı</strong>
+    <span>Aşağıdaki derslerde devamsızlık hakkınıza (<b>7 gün</b>) yaklaşıyorsunuz. Dikkatli olun:</span>
+    <div class="abs-course-tags">
+      {% for c in warn_courses %}
+        <span class="abs-tag abs-tag-warn">{{ c.code }} — {{ c.absence }} gün</span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Ders Notları Tablosu -->
+<div class="section anim-up d3">
+  <div class="section-header">
+    <h3>📋 Ders Listesi &amp; Notlar</h3>
+    <span class="section-badge">{{ courses | length }} ders</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Ders</th>
+          <th>Akademisyen</th>
+          <th>Vize <small style="opacity:.6;">30%</small></th>
+          <th>Final <small style="opacity:.6;">40%</small></th>
+          <th>Proje <small style="opacity:.6;">20%</small></th>
+          <th>Sunum <small style="opacity:.6;">10%</small></th>
+          <th>Ortalama</th>
+          <th>Kredi</th>
+          <th>Devamsızlık</th>
+          <th>Harf</th>
+          <th>Durum</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in courses %}
+        <tr style="animation-delay:{{ loop.index * 0.05 }}s;">
+          <td>
+            <div>
+              <span class="course-badge">{{ c.code }}</span>
+              <div style="font-weight:700;margin-top:.4rem;font-size:.9rem;">{{ c.name }}</div>
+            </div>
+          </td>
+          <td style="color:var(--text-sec);font-size:.85rem;">{{ c.teacher }}</td>
+
+          <td>
+            <div class="grade-bar-wrap">
+              <span class="grade-pill">{{ c.vize if c.vize else '—' }}</span>
+              {% if c.vize %}<div class="grade-bar-bg" style="max-width:50px;"><div class="grade-bar" style="width:{{ c.vize }}%;"></div></div>{% endif %}
+            </div>
+          </td>
+          <td>
+            <div class="grade-bar-wrap">
+              <span class="grade-pill">{{ c.final if c.final else '—' }}</span>
+              {% if c.final %}<div class="grade-bar-bg" style="max-width:50px;"><div class="grade-bar" style="width:{{ c.final }}%;background:linear-gradient(90deg,#5b8fff,#7fb3ff);"></div></div>{% endif %}
+            </div>
+          </td>
+          <td>
+            <span class="grade-pill">{{ c.proje if c.proje else '—' }}</span>
+          </td>
+          <td>
+            <span class="grade-pill">{{ c.sunum if c.sunum else '—' }}</span>
+          </td>
+
+          <td>
+            {% if c.ortalama %}
+              <span style="font-size:1.15rem; font-weight:800;
+                color:{% if c.ortalama >= 70 %}var(--success){% elif c.ortalama >= 50 %}var(--warning){% else %}var(--danger){% endif %};">
+                {{ c.ortalama }}
+              </span>
+            {% else %}
+              <span style="color:var(--text-sec);">—</span>
+            {% endif %}
+          </td>
+
+          <td style="text-align:center;">
+            <span style="font-weight:700;color:var(--violet-mid);">{{ c.credits }}</span>
+          </td>
+
+          <td>
+            <div style="display:flex;align-items:center;gap:.5rem;">
+              <span style="font-weight:700;
+                color:{% if c.absence >= 7 %}var(--danger){% elif c.absence >= 4 %}var(--warning){% else %}var(--success){% endif %};">
+                {{ c.absence }} <small style="font-weight:400;color:var(--text-mid);">gün</small>
+              </span>
+              {% if c.absence >= 7 %}
+                <span class="abs-badge abs-badge-danger">Sınır Aşıldı</span>
+              {% elif c.absence >= 4 %}
+                <span class="abs-badge abs-badge-warn">Risk</span>
+              {% else %}
+                <span class="abs-badge abs-badge-ok">Normal</span>
+              {% endif %}
+            </div>
+          </td>
+
+          <td>
+            {% if c.ortalama and c.ortalama > 0 %}
+              {% set harf = harf_notu(c.ortalama) %}
+              <span class="harf-badge harf-{{ harf }}">{{ harf }}</span>
+            {% else %}
+              <span style="color:var(--text-soft);">—</span>
+            {% endif %}
+          </td>
+
+          <td>
+            {% if c.ortalama %}
+              {% if c.ortalama >= 60 %}
+                <span class="grade-pill pass">✓ Geçti</span>
+              {% elif c.ortalama >= 50 %}
+                <span class="grade-pill warn">~ Şartlı</span>
+              {% else %}
+                <span class="grade-pill fail">✗ Kaldı</span>
+              {% endif %}
+            {% else %}
+              <span class="grade-pill">Bekliyor</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="11" style="text-align:center;color:var(--text-sec);padding:3rem;">
+            💭 Kayıtlı ders bulunamadı.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div style="padding:.9rem 1.1rem;background:var(--bg-soft);border-top:1px solid var(--border);
+              display:flex;gap:1.5rem;font-size:.75rem;color:var(--text-mid);">
+    <span>📌 Ağırlıklar:</span>
+    <span>Vize <b style="color:var(--violet-mid);">%30</b></span>
+    <span>Final <b style="color:var(--violet-mid);">%40</b></span>
+    <span>Proje <b style="color:var(--violet-mid);">%20</b></span>
+    <span>Sunum <b style="color:var(--violet-mid);">%10</b></span>
+    <span style="margin-left:auto;">Geçme notu: <b style="color:var(--emerald);">60</b></span>
+    <span>Devamsızlık sınırı: <b style="color:var(--danger);">7 gün</b></span>
+  </div>
+</div>
+
+<!-- Harf Notu Tablosu -->
+<div class="section anim-up d4">
+  <div class="section-header">
+    <h3>🔤 Harf Notu Sistemi</h3>
+    <span class="section-badge">4'lük Sistem</span>
+  </div>
+  <div class="section-body">
+    <div class="harf-legend">
+      <div class="hl-item"><span class="harf-badge harf-AA">AA</span><span>90–100<br><small>4.00</small></span></div>
+      <div class="hl-item"><span class="harf-badge harf-BA">BA</span><span>85–89<br><small>3.50</small></span></div>
+      <div class="hl-item"><span class="harf-badge harf-BB">BB</span><span>80–84<br><small>3.00</small></span></div>
+      <div class="hl-item"><span class="harf-badge harf-CB">CB</span><span>75–79<br><small>2.50</small></span></div>
+      <div class="hl-item"><span class="harf-badge harf-CC">CC</span><span>70–74<br><small>2.00</small></span></div>
+      <div class="hl-item"><span class="harf-badge harf-DC">DC</span><span>65–69<br><small>1.50</small></span></div>
+      <div class="hl-item"><span class="harf-badge harf-DD">DD</span><span>60–64<br><small>1.00</small></span></div>
+      <div class="hl-item"><span class="harf-badge harf-FD">FD</span><span>50–59<br><small>0.50</small></span></div>
+      <div class="hl-item"><span class="harf-badge harf-FF">FF</span><span>0–49<br><small>0.00</small></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Şifre Değiştir -->
+<div class="section anim-up d5">
+  <div class="section-header">
+    <h3>🔐 Şifre Değiştir</h3>
+  </div>
+  <div class="section-body">
+    <form method="POST" action="/change_password" style="max-width:420px;display:flex;flex-direction:column;gap:.9rem;">
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Mevcut Şifre</label>
+        <div class="input-wrap"><span class="input-icon">🔑</span>
+          <input type="password" name="old_password" placeholder="••••••••" required>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Yeni Şifre</label>
+        <div class="input-wrap"><span class="input-icon">🔒</span>
+          <input type="password" name="new_password" placeholder="Yeni şifreniz" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-outline" style="align-self:flex-start;">Şifreyi Güncelle</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş | ÜniOBS Akademik Sistemi</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<div class="login-page">
+
+  <!-- Marka logosu -->
+  <div class="login-brand">
+    <div class="login-brand-icon">🎓</div>
+    <div class="login-brand-text">
+      <h1>ÜniOBS</h1>
+      <p>Akademik Bilgi Sistemi</p>
+    </div>
+  </div>
+
+  <!-- İki sütun: bilgi + form -->
+  <div class="login-grid">
+
+    <!-- Sol: bilgi kartları -->
+    <div class="login-info-col">
+      <div class="login-stat-row">
+        <div class="login-stat d1">
+          <div class="num">3</div>
+          <div class="lbl">Kullanıcı Rolü</div>
+        </div>
+        <div class="login-stat d2">
+          <div class="num">100%</div>
+          <div class="lbl">Güvenli Erişim</div>
+        </div>
+      </div>
+
+      <div class="login-info-card d2">
+        <div class="info-card-icon violet">📊</div>
+        <h3>Not Yönetimi</h3>
+        <p>Vize, final, proje ve sunum notlarını kolayca girin ve takip edin.</p>
+      </div>
+
+      <div class="login-info-card d3">
+        <div class="info-card-icon amber">📋</div>
+        <h3>Devamsızlık Takibi</h3>
+        <p>Ders bazlı devamsızlık kayıtlarını gerçek zamanlı olarak yönetin.</p>
+      </div>
+
+      <div class="login-info-card d4">
+        <div class="info-card-icon green">🔐</div>
+        <h3>Rol Tabanlı Erişim</h3>
+        <p>Öğrenci, akademisyen ve admin için ayrı panel ve yetkiler.</p>
+      </div>
+    </div>
+
+    <!-- Sağ: Form kartı -->
+    <div class="login-form-card">
+      <h2>Hoş Geldiniz 👋</h2>
+      <p>Hesabınıza giriş yaparak devam edin</p>
+
+      <div id="alert-box"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Kullanıcı Adı</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input id="username" type="text" name="username"
+                   placeholder="kullanıcı adınızı girin" required autofocus>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Şifre</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔑</span>
+            <input id="password" type="password" name="password"
+                   placeholder="••••••••" required>
+          </div>
+        </div>
+        <button id="login-btn" type="submit" class="btn btn-primary">
+          Giriş Yap →
+        </button>
+      </form>
+      <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+          e.preventDefault();
+          const user = document.getElementById('username').value.trim();
+          const pass = document.getElementById('password').value.trim();
+          const alertBox = document.getElementById('alert-box');
+          
+          if (user === 'ogrenci1' && pass === '123') {
+            window.location.href = 'student.html';
+          } else if (user === 'hoca1' && pass === '123') {
+            window.location.href = 'teacher.html';
+          } else if (user === 'admin' && pass === 'admin123') {
+            window.location.href = 'admin.html';
+          } else {
+            alertBox.innerHTML = '<div class="alert alert-error" style="margin-bottom: 1.2rem; background: rgba(255, 77, 106, 0.12); color: var(--danger); border: 1px solid rgba(255, 77, 106, 0.25); padding: 0.8rem 1rem; border-radius: 12px; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;"><span>⚠️</span> Kullanıcı adı veya şifre hatalı!</div>';
+          }
+        });
+      </script>
+
+      <div class="demo-box">
+        <div class="demo-box-label">💡 Demo Hesapları</div>
+        <div class="demo-row">
+          <span>👤 Öğrenci</span>
+          <code>ogrenci1 / 123</code>
+        </div>
+        <div class="demo-row">
+          <span>🎓 Akademisyen</span>
+          <code>hoca1 / 123</code>
+        </div>
+        <div class="demo-row">
+          <span>⚙️ Admin</span>
+          <code>admin / admin123</code>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin-top:1.5rem;font-size:.7rem;color:var(--text-soft);">
+        © 2024–2025 ÜniOBS — Tüm hakları saklıdır
+      </p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

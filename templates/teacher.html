@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Akademisyen Paneli{% endblock %}
+{% block page_title %}Akademisyen Paneli{% endblock %}
+{% block page_subtitle %}{{ session.name }} — Dönem ders yönetimi{% endblock %}
+
+{% block sidebar_nav %}
+<a href="/teacher" class="nav-item active"><span class="icon">📖</span><span class="nav-label-text">Derslerim</span></a>
+{% endblock %}
+
+{% block content %}
+
+<div class="stats-grid">
+  <div class="stat-card gold-accent anim-up d1">
+    <div class="stat-top">
+      <div class="stat-icon gold">📖</div>
+    </div>
+    <div class="stat-info">
+      <div class="value">{{ courses | length }}</div>
+      <div class="label">Verdiğim Ders</div>
+    </div>
+  </div>
+  <div class="stat-card blue-accent anim-up d2">
+    <div class="stat-top">
+      <div class="stat-icon blue">📅</div>
+    </div>
+    <div class="stat-info">
+      <div class="value">2024–25</div>
+      <div class="label">Öğretim Yılı</div>
+    </div>
+  </div>
+</div>
+
+<div class="section anim-up d3">
+  <div class="section-header">
+    <h3>🗂️ Ders Listesi</h3>
+    <span class="section-badge">2024–2025 Bahar Dönemi</span>
+  </div>
+  <div class="section-body">
+    {% if courses %}
+    <div class="card-grid">
+      {% for c in courses %}
+      <a href="/teacher/course/{{ c.id }}" style="text-decoration:none;color:inherit;">
+        <div class="course-card" style="animation-delay:{{ loop.index * 0.08 }}s;">
+          <div class="code">{{ c.code }}</div>
+          <h3>{{ c.name }}</h3>
+          <p>Öğrenci listesini görüntülemek ve not girişi yapmak için tıklayın.</p>
+          <div class="meta">
+            <span>📝 Not Girişi</span>
+            <span style="margin-left:auto;">→</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem 2rem;color:var(--text-sec);">
+      <div style="font-size:3rem;margin-bottom:1rem;">📭</div>
+      <p>Size atanmış ders bulunamadı.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

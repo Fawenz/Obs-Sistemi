@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akademisyen Paneli | ÜniOBS</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ══ Sol Sidebar ══ -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="sb-logo-icon">🎓</div>
+      <div class="sb-logo-text">
+        <span class="sb-name">ÜniOBS</span>
+        <span class="sb-sub">Akademik Sistem</span>
+      </div>
+    </div>
+
+    <!-- Kullanıcı Bilgisi -->
+    <div class="sidebar-user">
+      <div class="sb-avatar">A</div>
+      <div class="sb-user-info">
+        <div class="sb-user-name">Dr. Ayşe Kaya</div>
+        <span class="sb-user-role">🎓 Akademisyen</span>
+      </div>
+    </div>
+
+    <!-- Navigasyon -->
+    <nav class="sidebar-nav">
+      <div class="sb-nav-label">Menü</div>
+      <a href="teacher.html" class="nav-item active"><span class="icon">📖</span><span class="nav-label-text">Derslerim</span></a>
+    </nav>
+
+    <!-- Alt: Dönem + Çıkış -->
+    <div class="sidebar-footer">
+      <div class="sb-semester">
+        <span class="sb-semester-dot"></span>
+        2024–2025 Bahar
+      </div>
+      <a href="index.html" class="sb-logout">
+        <span>🚪</span>
+        <span>Çıkış Yap</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ══ Ana İçerik ══ -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="page-title">
+        <h1>Akademisyen Paneli</h1>
+        <p>Dr. Ayşe Kaya — Dönem ders yönetimi</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card gold-accent anim-up d1">
+        <div class="stat-top">
+          <div class="stat-icon gold">📖</div>
+        </div>
+        <div class="stat-info">
+          <div class="value">2</div>
+          <div class="label">Verdiğim Ders</div>
+        </div>
+      </div>
+      <div class="stat-card blue-accent anim-up d2">
+        <div class="stat-top">
+          <div class="stat-icon blue">📅</div>
+        </div>
+        <div class="stat-info">
+          <div class="value">2024–25</div>
+          <div class="label">Öğretim Yılı</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section anim-up d3">
+      <div class="section-header">
+        <h3>🗂️ Ders Listesi</h3>
+        <span class="section-badge">2024–2025 Bahar Dönemi</span>
+      </div>
+      <div class="section-body">
+        <div class="card-grid">
+          <a href="teacher_course.html" style="text-decoration:none;color:inherit;">
+            <div class="course-card" style="animation-delay:0.08s;">
+              <div class="code">BIL301</div>
+              <h3>Veri Tabanı Yönetimi</h3>
+              <p>Öğrenci listesini görüntülemek ve not girişi yapmak için tıklayın.</p>
+              <div class="meta">
+                <span>📝 Not Girişi</span>
+                <span style="margin-left:auto;">→</span>
+              </div>
+            </div>
+          </a>
+          <a href="#" style="text-decoration:none;color:inherit; cursor: not-allowed; opacity: 0.8;">
+            <div class="course-card" style="animation-delay:0.16s;">
+              <div class="code">BIL302</div>
+              <h3>Algoritma Analizi</h3>
+              <p>Öğrenci listesini görüntülemek ve not girişi yapmak için tıklayın.</p>
+              <div class="meta">
+                <span>📝 Not Girişi (Boş)</span>
+                <span style="margin-left:auto;">→</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

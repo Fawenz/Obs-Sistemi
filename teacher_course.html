@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIL301 – Not Girişi | ÜniOBS</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ══ Sol Sidebar ══ -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="sb-logo-icon">🎓</div>
+      <div class="sb-logo-text">
+        <span class="sb-name">ÜniOBS</span>
+        <span class="sb-sub">Akademik Sistem</span>
+      </div>
+    </div>
+
+    <!-- Kullanıcı Bilgisi -->
+    <div class="sidebar-user">
+      <div class="sb-avatar">A</div>
+      <div class="sb-user-info">
+        <div class="sb-user-name">Dr. Ayşe Kaya</div>
+        <span class="sb-user-role">🎓 Akademisyen</span>
+      </div>
+    </div>
+
+    <!-- Navigasyon -->
+    <nav class="sidebar-nav">
+      <div class="sb-nav-label">Menü</div>
+      <a href="teacher.html" class="nav-item"><span class="icon">◀</span><span class="nav-label-text">Ders Listesi</span></a>
+      <a href="teacher_course.html" class="nav-item active"><span class="icon">📝</span><span class="nav-label-text">BIL301</span></a>
+    </nav>
+
+    <!-- Alt: Dönem + Çıkış -->
+    <div class="sidebar-footer">
+      <div class="sb-semester">
+        <span class="sb-semester-dot"></span>
+        2024–2025 Bahar
+      </div>
+      <a href="index.html" class="sb-logout">
+        <span>🚪</span>
+        <span>Çıkış Yap</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ══ Ana İçerik ══ -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="page-title">
+        <h1>Not Girişi</h1>
+        <p><span class="course-badge">BIL301</span>&nbsp; Veri Tabanı Yönetimi</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card blue-accent anim-up d1">
+        <div class="stat-top">
+          <div class="stat-icon blue">👥</div>
+        </div>
+        <div class="stat-info">
+          <div class="value">3</div>
+          <div class="label">Kayıtlı Öğrenci</div>
+        </div>
+      </div>
+      <div class="stat-card red-accent anim-up d2">
+        <div class="stat-top">
+          <div class="stat-icon red">🚫</div>
+        </div>
+        <div class="stat-info">
+          <div class="value">0</div>
+          <div class="label">Devamsızlık Sınırı Aşan</div>
+        </div>
+      </div>
+      <div class="stat-card gold-accent anim-up d3">
+        <div class="stat-top">
+          <div class="stat-icon gold">⚠️</div>
+        </div>
+        <div class="stat-info">
+          <div class="value">1</div>
+          <div class="label">Risk Bölgesinde</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sınıf İstatistikleri -->
+    <div class="section anim-up d4">
+      <div class="section-header">
+        <h3>📊 Sınıf İstatistikleri</h3>
+        <span class="section-badge">BIL301</span>
+      </div>
+      <div class="section-body">
+        <div class="sinif-stats-grid">
+          <div class="ss-card">
+            <div class="ss-val">73.8</div>
+            <div class="ss-lbl">Sınıf Ortalaması</div>
+          </div>
+          <div class="ss-card">
+            <div class="ss-val" style="color:var(--emerald);">89.5</div>
+            <div class="ss-lbl">En Yüksek Not</div>
+          </div>
+          <div class="ss-card">
+            <div class="ss-val" style="color:var(--danger);">60.5</div>
+            <div class="ss-lbl">En Düşük Not</div>
+          </div>
+          <div class="ss-card">
+            <div class="ss-val" style="color:var(--emerald);">3</div>
+            <div class="ss-lbl">✅ Geçen</div>
+          </div>
+          <div class="ss-card">
+            <div class="ss-val" style="color:var(--danger);">0</div>
+            <div class="ss-lbl">❌ Kalan</div>
+          </div>
+          <div class="ss-card">
+            <div class="ss-val" style="color:var(--warning);">1</div>
+            <div class="ss-lbl">⚠️ Devamsızlık Riski</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section anim-up d2">
+      <div class="section-header">
+        <h3>📝 Öğrenci Listesi &amp; Not Girişi</h3>
+        <span class="section-badge">3 öğrenci</span>
+      </div>
+      <div id="save-alert"></div>
+      <form id="gradeForm">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Öğrenci</th>
+                <th>Vize <small style="opacity:.6;">30%</small></th>
+                <th>Final <small style="opacity:.6;">40%</small></th>
+                <th>Proje <small style="opacity:.6;">20%</small></th>
+                <th>Sunum <small style="opacity:.6;">10%</small></th>
+                <th>Ortalama</th>
+                <th>Harf</th>
+                <th>Devamsızlık</th>
+                <th>Profil</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="animation-delay:0.05s;">
+                <td>
+                  <div style="display:flex;align-items:center;gap:.75rem;">
+                    <div style="width:34px;height:34px;border-radius:50%;
+                                background:linear-gradient(135deg,var(--violet-mid),#4c1d95);
+                                display:flex;align-items:center;justify-content:center;
+                                font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0;">
+                      A
+                    </div>
+                    <span style="font-weight:600;">Ali Yılmaz</span>
+                  </div>
+                </td>
+                <td><input class="grade-input" type="number" value="72" min="0" max="100" step="0.5"></td>
+                <td><input class="grade-input" type="number" value="68" min="0" max="100" step="0.5"></td>
+                <td><input class="grade-input" type="number" value="80" min="0" max="100" step="0.5"></td>
+                <td><input class="grade-input" type="number" value="75" min="0" max="100" step="0.5"></td>
+                <td><span style="font-size:1.1rem;font-weight:800; color:var(--success);">71.3</span></td>
+                <td><span class="harf-badge harf-CC">CC</span></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:.5rem;">
+                    <input class="grade-input" type="number" value="3" min="0" max="28" style="width:58px;">
+                    <span class="abs-badge abs-badge-ok">Normal</span>
+                  </div>
+                </td>
+                <td>
+                  <a href="teacher_student.html" class="btn btn-outline btn-sm">👤 Görüntüle</a>
+                </td>
+              </tr>
+              <tr style="animation-delay:0.1s;">
+                <td>
+                  <div style="display:flex;align-items:center;gap:.75rem;">
+                    <div style="width:34px;height:34px;border-radius:50%;
+                                background:linear-gradient(135deg,var(--violet-mid),#4c1d95);
+                                display:flex;align-items:center;justify-content:center;
+                                font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0;">
+                      F
+                    </div>
+                    <span style="font-weight:600;">Fatma Çelik</span>
+                  </div>
+                </td>
+                <td><input class="grade-input" type="number" value="60" min="0" max="100" step="0.5"></td>
+                <td><input class="grade-input" type="number" value="55" min="0" max="100" step="0.5"></td>
+                <td><input class="grade-input" type="number" value="70" min="0" max="100" step="0.5"></td>
+                <td><input class="grade-input" type="number" value="65" min="0" max="100" step="0.5"></td>
+                <td><span style="font-size:1.1rem;font-weight:800; color:var(--warning);">60.5</span></td>
+                <td><span class="harf-badge harf-DD">DD</span></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:.5rem;">
+                    <input class="grade-input" type="number" value="5" min="0" max="28" style="width:58px;">
+                    <span class="abs-badge abs-badge-warn">Risk</span>
+                  </div>
+                </td>
+                <td>
+                  <a href="#" class="btn btn-outline btn-sm" style="opacity: 0.5; cursor: not-allowed;">👤 Görüntüle</a>
+                </td>
+              </tr>
+              <tr style="animation-delay:0.15s;">
+                <td>
+                  <div style="display:flex;align-items:center;gap:.75rem;">
+                    <div style="width:34px;height:34px;border-radius:50%;
+                                background:linear-gradient(135deg,var(--violet-mid),#4c1d95);
+                                display:flex;align-items:center;justify-content:center;
+                                font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0;">
+                      B
+                    </div>
+                    <span style="font-weight:600;">Burak Şahin</span>
+                  </div>
+                </td>
+                <td><input class="grade-input" type="number" value="90" min="0" max="100" step="0.5"></td>
+                <td><input class="grade-input" type="number" value="88" min="0" max="100" step="0.5"></td>
+                <td><input class="grade-input" type="number" value="95" min="0" max="100" step="0.5"></td>
+                <td><input class="grade-input" type="number" value="85" min="0" max="100" step="0.5"></td>
+                <td><span style="font-size:1.1rem;font-weight:800; color:var(--success);">89.5</span></td>
+                <td><span class="harf-badge harf-BA">BA</span></td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:.5rem;">
+                    <input class="grade-input" type="number" value="0" min="0" max="28" style="width:58px;">
+                    <span class="abs-badge abs-badge-ok">Normal</span>
+                  </div>
+                </td>
+                <td>
+                  <a href="#" class="btn btn-outline btn-sm" style="opacity: 0.5; cursor: not-allowed;">👤 Görüntüle</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:1.1rem 1.6rem;border-top:1px solid var(--border-dim);display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:.8rem;color:var(--text-sec);">
+            💡 Not girdikten sonra kaydet butonuna tıklayın.
+          </span>
+          <button type="submit" class="btn btn-success">
+            💾 Notları Kaydet
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </main>
+</div>
+<script>
+  document.getElementById('gradeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const alertBox = document.getElementById('save-alert');
+    alertBox.innerHTML = '<div class="alert alert-success" style="margin-bottom:1.2rem;">✅ Notlar başarıyla kaydedildi. (Demo)</div>';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

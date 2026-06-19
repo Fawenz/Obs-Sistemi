@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.code }} – Not Girişi{% endblock %}
+{% block page_title %}Not Girişi{% endblock %}
+{% block page_subtitle %}<span class="course-badge">{{ course.code }}</span>&nbsp; {{ course.name }}{% endblock %}
+
+{% block sidebar_nav %}
+<a href="/teacher" class="nav-item"><span class="icon">◀</span><span class="nav-label-text">Ders Listesi</span></a>
+<a href="/teacher/course/{{ course.id }}" class="nav-item active"><span class="icon">📝</span><span
+    class="nav-label-text">{{ course.code }}</span></a>
+{% endblock %}
+
+{% block content %}
+
+<div class="stats-grid">
+  <div class="stat-card blue-accent anim-up d1">
+    <div class="stat-top">
+      <div class="stat-icon blue">👥</div>
+    </div>
+    <div class="stat-info">
+      <div class="value">{{ students | length }}</div>
+      <div class="label">Kayıtlı Öğrenci</div>
+    </div>
+  </div>
+  {% set danger_count_list = [] %}
+  {% for s in students %}{% if s.absence >= 7 %}{% set _ = danger_count_list.append(1) %}{% endif %}{% endfor %}
+  {% set danger_count = danger_count_list | length %}
+  {% set warn_count = [] %}
+  {% for s in students %}{% if s.absence >= 4 and s.absence < 7 %}{% set _=warn_count.append(1) %}{% endif %}{% endfor
+    %} <div class="stat-card red-accent anim-up d2">
+    <div class="stat-top">
+      <div class="stat-icon red">🚫</div>
+    </div>
+    <div class="stat-info">
+      <div class="value">{{ danger_count }}</div>
+      <div class="label">Devamsızlık Sınırı Aşan</div>
+    </div>
+</div>
+<div class="stat-card gold-accent anim-up d3">
+  <div class="stat-top">
+    <div class="stat-icon gold">⚠️</div>
+  </div>
+  <div class="stat-info">
+    <div class="value">{{ warn_count | length }}</div>
+    <div class="label">Risk Bölgesinde</div>
+  </div>
+</div>
+</div>
+
+<!-- Sınıf İstatistikleri -->
+{% if students %}
+<div class="section anim-up d4">
+  <div class="section-header">
+    <h3>📊 Sınıf İstatistikleri</h3>
+    <span class="section-badge">{{ course.code }}</span>
+  </div>
+  <div class="section-body">
+    <div class="sinif-stats-grid">
+      <div class="ss-card">
+        <div class="ss-val">{{ stats.sinif_ort }}</div>
+        <div class="ss-lbl">Sınıf Ortalaması</div>
+      </div>
+      <div class="ss-card">
+        <div class="ss-val" style="color:var(--emerald);">{{ stats.en_yuksek }}</div>
+        <div class="ss-lbl">En Yüksek Not</div>
+      </div>
+      <div class="ss-card">
+        <div class="ss-val" style="color:var(--danger);">{{ stats.en_dusuk }}</div>
+        <div class="ss-lbl">En Düşük Not</div>
+      </div>
+      <div class="ss-card">
+        <div class="ss-val" style="color:var(--emerald);">{{ stats.gecen }}</div>
+        <div class="ss-lbl">✅ Geçen</div>
+      </div>
+      <div class="ss-card">
+        <div class="ss-val" style="color:var(--danger);">{{ stats.kalan }}</div>
+        <div class="ss-lbl">❌ Kalan</div>
+      </div>
+      <div class="ss-card">
+        <div class="ss-val" style="color:var(--warning);">{{ stats.devamsizlik_riski }}</div>
+        <div class="ss-lbl">⚠️ Devamsızlık Riski</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="section anim-up d2">
+  <div class="section-header">
+    <h3>📝 Öğrenci Listesi &amp; Not Girişi</h3>
+    <span class="section-badge">{{ students | length }} öğrenci</span>
+  </div>
+  <form method="POST">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Öğrenci</th>
+            <th>Vize <small style="opacity:.6;">30%</small></th>
+            <th>Final <small style="opacity:.6;">40%</small></th>
+            <th>Proje <small style="opacity:.6;">20%</small></th>
+            <th>Sunum <small style="opacity:.6;">10%</small></th>
+            <th>Ortalama</th>
+            <th>Harf</th>
+            <th>Devamsızlık</th>
+            <th>Profil</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+          {% set avg = ((s.vize or 0) * 0.3 + (s.final or 0) * 0.4 + (s.proje or 0) * 0.2 + (s.sunum or 0) * 0.1) | round(1) %}
+          <tr style="animation-delay:{{ loop.index * 0.05 }}s;">
+            <td>
+              <div style="display:flex;align-items:center;gap:.75rem;">
+                <div style="width:34px;height:34px;border-radius:50%;
+                            background:linear-gradient(135deg,var(--violet-mid),#4c1d95);
+                            display:flex;align-items:center;justify-content:center;
+                            font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0;">
+                  {{ s.name[0] | upper }}
+                </div>
+                <span style="font-weight:600;">{{ s.name }}</span>
+              </div>
+            </td>
+            <td><input class="grade-input" type="number" name="vize_{{ s.id }}"  value="{{ s.vize }}"   min="0" max="100" step="0.5"></td>
+            <td><input class="grade-input" type="number" name="final_{{ s.id }}" value="{{ s.final }}"  min="0" max="100" step="0.5"></td>
+            <td><input class="grade-input" type="number" name="proje_{{ s.id }}" value="{{ s.proje }}"  min="0" max="100" step="0.5"></td>
+            <td><input class="grade-input" type="number" name="sunum_{{ s.id }}" value="{{ s.sunum }}"  min="0" max="100" step="0.5"></td>
+            <td>
+              <span style="font-size:1.1rem;font-weight:800;
+                color:{% if avg >= 70 %}var(--success){% elif avg >= 50 %}var(--warning){% else %}var(--danger){% endif %};">
+                {{ avg }}
+              </span>
+            </td>
+            <td>
+              {% if avg > 0 %}
+                <span class="harf-badge harf-{{ harf_notu(avg) }}">{{ harf_notu(avg) }}</span>
+              {% else %}
+                <span style="color:var(--text-soft);">—</span>
+              {% endif %}
+            </td>
+            <td>
+              <div style="display:flex;align-items:center;gap:.5rem;">
+                <input class="grade-input" type="number" name="abs_{{ s.id }}" value="{{ s.absence }}" min="0" max="28" style="width:58px;">
+                {% if s.absence >= 7 %}
+                  <span class="abs-badge abs-badge-danger">Sınır Aşıldı</span>
+                {% elif s.absence >= 4 %}
+                  <span class="abs-badge abs-badge-warn">Risk</span>
+                {% else %}
+                  <span class="abs-badge abs-badge-ok">Normal</span>
+                {% endif %}
+              </div>
+            </td>
+            <td>
+              <a href="/teacher/student/{{ s.id }}" class="btn btn-outline btn-sm">👤 Görüntüle</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="9" style="text-align:center;color:var(--text-sec);padding:3rem;">
+              Bu derse kayıtlı öğrenci bulunmuyor.
+            </td>
+          </tr>
+          {% endfor %}
+    </tbody>
+    </table>
+</div>
+{% if students %}
+<div
+  style="padding:1.1rem 1.6rem;border-top:1px solid var(--border-dim);display:flex;align-items:center;justify-content:space-between;">
+  <span style="font-size:.8rem;color:var(--text-sec);">
+    💡 Not girdikten sonra kaydet butonuna tıklayın.
+  </span>
+  <button type="submit" class="btn btn-success">
+    💾 Notları Kaydet
+  </button>
+</div>
+{% endif %}
+</form>
+</div>
+
+{% endblock %}

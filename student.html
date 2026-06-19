@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğrenci Paneli | ÜniOBS</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ══ Sol Sidebar ══ -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="sb-logo-icon">🎓</div>
+      <div class="sb-logo-text">
+        <span class="sb-name">ÜniOBS</span>
+        <span class="sb-sub">Akademik Sistem</span>
+      </div>
+    </div>
+
+    <!-- Kullanıcı Bilgisi -->
+    <div class="sidebar-user">
+      <div class="sb-avatar">A</div>
+      <div class="sb-user-info">
+        <div class="sb-user-name">Ali Yılmaz</div>
+        <span class="sb-user-role">👤 Öğrenci</span>
+      </div>
+    </div>
+
+    <!-- Navigasyon -->
+    <nav class="sidebar-nav">
+      <div class="sb-nav-label">Menü</div>
+      <a href="student.html" class="nav-item active"><span class="icon">📚</span><span class="nav-label-text">Derslerim & Notlarım</span></a>
+    </nav>
+
+    <!-- Alt: Dönem + Çıkış -->
+    <div class="sidebar-footer">
+      <div class="sb-semester">
+        <span class="sb-semester-dot"></span>
+        2024–2025 Bahar
+      </div>
+      <a href="index.html" class="sb-logout">
+        <span>🚪</span>
+        <span>Çıkış Yap</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ══ Ana İçerik ══ -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="page-title">
+        <h1>Hoş Geldiniz 👋</h1>
+        <p>Ali Yılmaz — Akademik dönem özetiniz</p>
+      </div>
+    </div>
+
+    <!-- İstatistik Kartları -->
+    <div class="stats-grid">
+      <div class="stat-card gold-accent anim-up d1">
+        <div class="stat-top"><div class="stat-icon gold">📚</div></div>
+        <div class="stat-info">
+          <div class="value">2</div>
+          <div class="label">Toplam Ders</div>
+        </div>
+      </div>
+
+      <div class="stat-card green-accent anim-up d2">
+        <div class="stat-top"><div class="stat-icon green">✅</div></div>
+        <div class="stat-info">
+          <div class="value">2</div>
+          <div class="label">Geçilen Ders</div>
+        </div>
+      </div>
+
+      <div class="stat-card blue-accent anim-up d3">
+        <div class="stat-top"><div class="stat-icon blue">🎯</div></div>
+        <div class="stat-info">
+          <div class="value" style="font-size:1.6rem;">3.25</div>
+          <div class="label">GNO (4'lük Sistem)</div>
+        </div>
+      </div>
+
+      <div class="stat-card blue-accent anim-up d4" style="--card-accent:#4f46e5;">
+        <div class="stat-top"><div class="stat-icon blue">📋</div></div>
+        <div class="stat-info">
+          <div class="value">7</div>
+          <div class="label">Toplam Kredi</div>
+        </div>
+      </div>
+
+      <div class="stat-card red-accent anim-up d5">
+        <div class="stat-top"><div class="stat-icon red">⚠️</div></div>
+        <div class="stat-info">
+          <div class="value">4</div>
+          <div class="label">Toplam Devamsızlık</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Devamsızlık Uyarı Bannerleri -->
+    <div class="absence-alert absence-warn anim-up d3">
+      <div class="abs-alert-icon">⚠️</div>
+      <div class="abs-alert-body">
+        <strong>Devamsızlık Uyarısı</strong>
+        <span>Aşağıdaki derslerde devamsızlık hakkınıza (<b>7 gün</b>) yaklaşıyorsunuz. Dikkatli olun:</span>
+        <div class="abs-course-tags">
+          <span class="abs-tag abs-tag-warn">BIL301 — 3 gün</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ders Notları Tablosu -->
+    <div class="section anim-up d3">
+      <div class="section-header">
+        <h3>📋 Ders Listesi &amp; Notlar</h3>
+        <span class="section-badge">2 ders</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ders</th>
+              <th>Akademisyen</th>
+              <th>Vize <small style="opacity:.6;">30%</small></th>
+              <th>Final <small style="opacity:.6;">40%</small></th>
+              <th>Proje <small style="opacity:.6;">20%</small></th>
+              <th>Sunum <small style="opacity:.6;">10%</small></th>
+              <th>Ortalama</th>
+              <th>Kredi</th>
+              <th>Devamsızlık</th>
+              <th>Harf</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="animation-delay:0.05s;">
+              <td>
+                <div>
+                  <span class="course-badge">BIL301</span>
+                  <div style="font-weight:700;margin-top:.4rem;font-size:.9rem;">Veri Tabanı Yönetimi</div>
+                </div>
+              </td>
+              <td style="color:var(--text-sec);font-size:.85rem;">Dr. Ayşe Kaya</td>
+              <td>
+                <div class="grade-bar-wrap">
+                  <span class="grade-pill">72</span>
+                  <div class="grade-bar-bg" style="max-width:50px;"><div class="grade-bar" style="width:72%;"></div></div>
+                </div>
+              </td>
+              <td>
+                <div class="grade-bar-wrap">
+                  <span class="grade-pill">68</span>
+                  <div class="grade-bar-bg" style="max-width:50px;"><div class="grade-bar" style="width:68%;background:linear-gradient(90deg,#5b8fff,#7fb3ff);"></div></div>
+                </div>
+              </td>
+              <td><span class="grade-pill">80</span></td>
+              <td><span class="grade-pill">75</span></td>
+              <td><span style="font-size:1.15rem; font-weight:800; color:var(--success);">71.3</span></td>
+              <td style="text-align:center;"><span style="font-weight:700;color:var(--violet-mid);">4</span></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <span style="font-weight:700; color:var(--success);">3 <small style="font-weight:400;color:var(--text-mid);">gün</small></span>
+                  <span class="abs-badge abs-badge-ok">Normal</span>
+                </div>
+              </td>
+              <td><span class="harf-badge harf-CC">CC</span></td>
+              <td><span class="grade-pill pass">✓ Geçti</span></td>
+            </tr>
+            <tr style="animation-delay:0.1s;">
+              <td>
+                <div>
+                  <span class="course-badge">BIL302</span>
+                  <div style="font-weight:700;margin-top:.4rem;font-size:.9rem;">Algoritma Analizi</div>
+                </div>
+              </td>
+              <td style="color:var(--text-sec);font-size:.85rem;">Dr. Ayşe Kaya</td>
+              <td>
+                <div class="grade-bar-wrap">
+                  <span class="grade-pill">85</span>
+                  <div class="grade-bar-bg" style="max-width:50px;"><div class="grade-bar" style="width:85%;"></div></div>
+                </div>
+              </td>
+              <td>
+                <div class="grade-bar-wrap">
+                  <span class="grade-pill">90</span>
+                  <div class="grade-bar-bg" style="max-width:50px;"><div class="grade-bar" style="width:90%;background:linear-gradient(90deg,#5b8fff,#7fb3ff);"></div></div>
+                </div>
+              </td>
+              <td><span class="grade-pill">88</span></td>
+              <td><span class="grade-pill">92</span></td>
+              <td><span style="font-size:1.15rem; font-weight:800; color:var(--success);">88.3</span></td>
+              <td style="text-align:center;"><span style="font-weight:700;color:var(--violet-mid);">3</span></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:.5rem;">
+                  <span style="font-weight:700; color:var(--success);">1 <small style="font-weight:400;color:var(--text-mid);">gün</small></span>
+                  <span class="abs-badge abs-badge-ok">Normal</span>
+                </div>
+              </td>
+              <td><span class="harf-badge harf-BA">BA</span></td>
+              <td><span class="grade-pill pass">✓ Geçti</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:.9rem 1.1rem;background:var(--bg-soft);border-top:1px solid var(--border);
+                  display:flex;gap:1.5rem;font-size:.75rem;color:var(--text-mid);">
+        <span>📌 Ağırlıklar:</span>
+        <span>Vize <b style="color:var(--violet-mid);">%30</b></span>
+        <span>Final <b style="color:var(--violet-mid);">%40</b></span>
+        <span>Proje <b style="color:var(--violet-mid);">%20</b></span>
+        <span>Sunum <b style="color:var(--violet-mid);">%10</b></span>
+        <span style="margin-left:auto;">Geçme notu: <b style="color:var(--emerald);">60</b></span>
+        <span>Devamsızlık sınırı: <b style="color:var(--danger);">7 gün</b></span>
+      </div>
+    </div>
+
+    <!-- Harf Notu Tablosu -->
+    <div class="section anim-up d4">
+      <div class="section-header">
+        <h3>🔤 Harf Notu Sistemi</h3>
+        <span class="section-badge">4'lük Sistem</span>
+      </div>
+      <div class="section-body">
+        <div class="harf-legend">
+          <div class="hl-item"><span class="harf-badge harf-AA">AA</span><span>90–100<br><small>4.00</small></span></div>
+          <div class="hl-item"><span class="harf-badge harf-BA">BA</span><span>85–89<br><small>3.50</small></span></div>
+          <div class="hl-item"><span class="harf-badge harf-BB">BB</span><span>80–84<br><small>3.00</small></span></div>
+          <div class="hl-item"><span class="harf-badge harf-CB">CB</span><span>75–79<br><small>2.50</small></span></div>
+          <div class="hl-item"><span class="harf-badge harf-CC">CC</span><span>70–74<br><small>2.00</small></span></div>
+          <div class="hl-item"><span class="harf-badge harf-DC">DC</span><span>65–69<br><small>1.50</small></span></div>
+          <div class="hl-item"><span class="harf-badge harf-DD">DD</span><span>60–64<br><small>1.00</small></span></div>
+          <div class="hl-item"><span class="harf-badge harf-FD">FD</span><span>50–59<br><small>0.50</small></span></div>
+          <div class="hl-item"><span class="harf-badge harf-FF">FF</span><span>0–49<br><small>0.00</small></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Şifre Değiştir -->
+    <div class="section anim-up d5">
+      <div class="section-header">
+        <h3>🔐 Şifre Değiştir</h3>
+      </div>
+      <div class="section-body">
+        <div id="pw-alert"></div>
+        <form id="pwForm" style="max-width:420px;display:flex;flex-direction:column;gap:.9rem;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Mevcut Şifre</label>
+            <div class="input-wrap"><span class="input-icon">🔑</span>
+              <input type="password" id="old_pw" placeholder="••••••••" required>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Yeni Şifre</label>
+            <div class="input-wrap"><span class="input-icon">🔒</span>
+              <input type="password" id="new_pw" placeholder="Yeni şifreniz" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-outline" style="align-self:flex-start;">Şifreyi Güncelle</button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script>
+  document.getElementById('pwForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const oldPw = document.getElementById('old_pw').value;
+    const newPw = document.getElementById('new_pw').value;
+    const alertBox = document.getElementById('pw-alert');
+    
+    if (oldPw !== '123') {
+      alertBox.innerHTML = '<div class="alert alert-error" style="margin-bottom:1.2rem;">⚠️ Mevcut şifre yanlış!</div>';
+    } else if (newPw.length < 3) {
+      alertBox.innerHTML = '<div class="alert alert-error" style="margin-bottom:1.2rem;">⚠️ Yeni şifre en az 3 karakter olmalı!</div>';
+    } else {
+      alertBox.innerHTML = '<div class="alert alert-success" style="margin-bottom:1.2rem;">✅ Şifre başarıyla güncellendi. (Demo)</div>';
+      document.getElementById('pwForm').reset();
+    }
+  });
+</script>
+</body>
+</html>

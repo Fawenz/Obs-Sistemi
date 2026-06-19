@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Paneli | ÜniOBS</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ══ Sol Sidebar ══ -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="sb-logo-icon">🎓</div>
+      <div class="sb-logo-text">
+        <span class="sb-name">ÜniOBS</span>
+        <span class="sb-sub">Akademik Sistem</span>
+      </div>
+    </div>
+
+    <!-- Kullanıcı Bilgisi -->
+    <div class="sidebar-user">
+      <div class="sb-avatar">S</div>
+      <div class="sb-user-info">
+        <div class="sb-user-name">Sistem Yöneticisi</div>
+        <span class="sb-user-role">⚙️ Admin</span>
+      </div>
+    </div>
+
+    <!-- Navigasyon -->
+    <nav class="sidebar-nav">
+      <div class="sb-nav-label">Menü</div>
+      <a href="#dashboard" class="nav-item active" onclick="scrollTo(0,0);return false;">
+        <span class="icon">📊</span><span class="nav-label-text">Dashboard</span>
+      </a>
+      <a href="#kullanicilar" class="nav-item" onclick="scrollSec('kullanicilar');return false;">
+        <span class="icon">👥</span><span class="nav-label-text">Kullanıcılar</span>
+      </a>
+      <a href="#dersler" class="nav-item" onclick="scrollSec('dersler');return false;">
+        <span class="icon">📚</span><span class="nav-label-text">Dersler</span>
+      </a>
+      <a href="#kayitlar" class="nav-item" onclick="scrollSec('kayitlar');return false;">
+        <span class="icon">🔗</span><span class="nav-label-text">Kayıtlar</span>
+      </a>
+    </nav>
+
+    <!-- Alt: Dönem + Çıkış -->
+    <div class="sidebar-footer">
+      <div class="sb-semester">
+        <span class="sb-semester-dot"></span>
+        2024–2025 Bahar
+      </div>
+      <a href="index.html" class="sb-logout">
+        <span>🚪</span>
+        <span>Çıkış Yap</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ══ Ana İçerik ══ -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="page-title">
+        <h1>Yönetim Paneli</h1>
+        <p>Kullanıcı, ders ve kayıt yönetimi</p>
+      </div>
+    </div>
+
+    <!-- İstatistik Kartları -->
+    <div id="dashboard"></div>
+    <div class="stats-grid">
+      <div class="stat-card blue-accent anim-up d1">
+        <div class="stat-top">
+          <div class="stat-icon blue">👥</div>
+        </div>
+        <div class="stat-info">
+          <div class="value">3</div>
+          <div class="label">Toplam Öğrenci</div>
+        </div>
+      </div>
+      <div class="stat-card gold-accent anim-up d2">
+        <div class="stat-top">
+          <div class="stat-icon gold">🎓</div>
+        </div>
+        <div class="stat-info">
+          <div class="value">2</div>
+          <div class="label">Akademisyen</div>
+        </div>
+      </div>
+      <div class="stat-card green-accent anim-up d3">
+        <div class="stat-top">
+          <div class="stat-icon green">📚</div>
+        </div>
+        <div class="stat-info">
+          <div class="value">3</div>
+          <div class="label">Açık Ders</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="action-alert"></div>
+
+    <div class="admin-grid">
+
+      <!-- ── SOL KOLON ── -->
+      <div>
+
+        <!-- Kullanıcı Ekle -->
+        <div class="section anim-up d2" style="margin-bottom:1.4rem;">
+          <div class="section-header">
+            <h3>➕ Yeni Kullanıcı</h3>
+          </div>
+          <div class="section-body">
+            <form id="addUserForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Ad Soyad</label>
+                  <input type="text" id="add_name" placeholder="Ad Soyad" required>
+                </div>
+                <div class="form-group">
+                  <label>Kullanıcı Adı</label>
+                  <input type="text" id="add_username" placeholder="kullanici_adi" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Şifre</label>
+                  <input type="text" id="add_password" placeholder="şifre" required>
+                </div>
+                <div class="form-group">
+                  <label>Rol</label>
+                  <select id="add_role" required>
+                    <option value="student">Öğrenci</option>
+                    <option value="teacher">Akademisyen</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:auto;padding:.7rem 1.5rem;">
+                ➕ Kullanıcı Ekle
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Ders Ekle -->
+        <div class="section anim-up d3" style="margin-bottom:1.4rem;">
+          <div class="section-header">
+            <h3>📖 Yeni Ders</h3>
+          </div>
+          <div class="section-body">
+            <form id="addCourseForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Ders Kodu</label>
+                  <input type="text" placeholder="BIL401" required>
+                </div>
+                <div class="form-group">
+                  <label>Ders Adı</label>
+                  <input type="text" placeholder="Ders Adı" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Sorumlu Akademisyen</label>
+                <select required>
+                  <option value="2">Dr. Ayşe Kaya</option>
+                  <option value="3">Prof. Mehmet Demir</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:auto;padding:.7rem 1.5rem;">
+                📖 Ders Ekle
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Öğrenciyi Derse Kaydet -->
+        <div id="kayitlar" class="section anim-up d4">
+          <div class="section-header">
+            <h3>🔗 Derse Kayıt</h3>
+          </div>
+          <div class="section-body">
+            <form id="enrollForm">
+              <div class="form-group">
+                <label>Öğrenci</label>
+                <select required>
+                  <option value="4">Ali Yılmaz</option>
+                  <option value="5">Fatma Çelik</option>
+                  <option value="6">Burak Şahin</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Ders</label>
+                <select required>
+                  <option value="1">BIL301 – Veri Tabanı Yönetimi</option>
+                  <option value="2">BIL302 – Algoritma Analizi</option>
+                  <option value="3">BIL201 – Web Programlama</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-success" style="width:auto;padding:.7rem 1.5rem;">
+                🔗 Kaydet
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── SAĞ KOLON ── -->
+      <div>
+
+        <!-- Kullanıcı Listesi (Düzenle & Sil) -->
+        <div id="kullanicilar" class="section anim-up d3" style="margin-bottom:1.4rem;">
+          <div class="section-header">
+            <h3>👥 Kullanıcılar</h3>
+            <span class="section-badge">5 kişi</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ad Soyad</th>
+                  <th>Kullanıcı Adı</th>
+                  <th>Rol</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="animation-delay:0.04s;">
+                  <td>
+                    <div style="display:flex;align-items:center;gap:.65rem;">
+                      <div style="width:32px;height:32px;border-radius:50%;
+                                  background:linear-gradient(135deg,var(--blue),#0d2145);
+                                  border:1.5px solid var(--border);
+                                  display:flex;align-items:center;justify-content:center;
+                                  font-weight:700;font-size:.78rem;color:var(--accent);">
+                        A
+                      </div>
+                      <span style="font-weight:600;font-size:.88rem;">Dr. Ayşe Kaya</span>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-sec);font-size:.82rem;">hoca1</td>
+                  <td><span class="grade-pill" style="background:var(--accent-dim);color:var(--accent);">Akademisyen</span></td>
+                  <td>
+                    <div style="display:flex;gap:.4rem;">
+                      <button class="btn btn-outline btn-sm" onclick="openEditModal(2, 'Dr. Ayşe Kaya', 'hoca1', '123', 'teacher')" title="Düzenle">✏️</button>
+                      <button class="btn btn-sm del-user-btn" style="background:rgba(255,77,106,0.12);color:var(--danger);border:1px solid rgba(255,77,106,0.25);" onclick="openDeleteModal(2, 'Dr. Ayşe Kaya')" title="Sil">🗑️</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr style="animation-delay:0.08s;">
+                  <td>
+                    <div style="display:flex;align-items:center;gap:.65rem;">
+                      <div style="width:32px;height:32px;border-radius:50%;
+                                  background:linear-gradient(135deg,var(--blue),#0d2145);
+                                  border:1.5px solid var(--border);
+                                  display:flex;align-items:center;justify-content:center;
+                                  font-weight:700;font-size:.78rem;color:var(--accent);">
+                        M
+                      </div>
+                      <span style="font-weight:600;font-size:.88rem;">Prof. Mehmet Demir</span>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-sec);font-size:.82rem;">hoca2</td>
+                  <td><span class="grade-pill" style="background:var(--accent-dim);color:var(--accent);">Akademisyen</span></td>
+                  <td>
+                    <div style="display:flex;gap:.4rem;">
+                      <button class="btn btn-outline btn-sm" onclick="openEditModal(3, 'Prof. Mehmet Demir', 'hoca2', '123', 'teacher')" title="Düzenle">✏️</button>
+                      <button class="btn btn-sm del-user-btn" style="background:rgba(255,77,106,0.12);color:var(--danger);border:1px solid rgba(255,77,106,0.25);" onclick="openDeleteModal(3, 'Prof. Mehmet Demir')" title="Sil">🗑️</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr style="animation-delay:0.12s;">
+                  <td>
+                    <div style="display:flex;align-items:center;gap:.65rem;">
+                      <div style="width:32px;height:32px;border-radius:50%;
+                                  background:linear-gradient(135deg,var(--blue),#0d2145);
+                                  border:1.5px solid var(--border);
+                                  display:flex;align-items:center;justify-content:center;
+                                  font-weight:700;font-size:.78rem;color:var(--accent);">
+                        A
+                      </div>
+                      <span style="font-weight:600;font-size:.88rem;">Ali Yılmaz</span>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-sec);font-size:.82rem;">ogrenci1</td>
+                  <td><span class="grade-pill" style="background:rgba(91,143,255,0.1);color:#7fb3ff;border-color:rgba(91,143,255,0.2);">Öğrenci</span></td>
+                  <td>
+                    <div style="display:flex;gap:.4rem;">
+                      <button class="btn btn-outline btn-sm" onclick="openEditModal(4, 'Ali Yılmaz', 'ogrenci1', '123', 'student')" title="Düzenle">✏️</button>
+                      <button class="btn btn-sm del-user-btn" style="background:rgba(255,77,106,0.12);color:var(--danger);border:1px solid rgba(255,77,106,0.25);" onclick="openDeleteModal(4, 'Ali Yılmaz')" title="Sil">🗑️</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr style="animation-delay:0.16s;">
+                  <td>
+                    <div style="display:flex;align-items:center;gap:.65rem;">
+                      <div style="width:32px;height:32px;border-radius:50%;
+                                  background:linear-gradient(135deg,var(--blue),#0d2145);
+                                  border:1.5px solid var(--border);
+                                  display:flex;align-items:center;justify-content:center;
+                                  font-weight:700;font-size:.78rem;color:var(--accent);">
+                        F
+                      </div>
+                      <span style="font-weight:600;font-size:.88rem;">Fatma Çelik</span>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-sec);font-size:.82rem;">ogrenci2</td>
+                  <td><span class="grade-pill" style="background:rgba(91,143,255,0.1);color:#7fb3ff;border-color:rgba(91,143,255,0.2);">Öğrenci</span></td>
+                  <td>
+                    <div style="display:flex;gap:.4rem;">
+                      <button class="btn btn-outline btn-sm" onclick="openEditModal(5, 'Fatma Çelik', 'ogrenci2', '123', 'student')" title="Düzenle">✏️</button>
+                      <button class="btn btn-sm del-user-btn" style="background:rgba(255,77,106,0.12);color:var(--danger);border:1px solid rgba(255,77,106,0.25);" onclick="openDeleteModal(5, 'Fatma Çelik')" title="Sil">🗑️</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr style="animation-delay:0.2s;">
+                  <td>
+                    <div style="display:flex;align-items:center;gap:.65rem;">
+                      <div style="width:32px;height:32px;border-radius:50%;
+                                  background:linear-gradient(135deg,var(--blue),#0d2145);
+                                  border:1.5px solid var(--border);
+                                  display:flex;align-items:center;justify-content:center;
+                                  font-weight:700;font-size:.78rem;color:var(--accent);">
+                        B
+                      </div>
+                      <span style="font-weight:600;font-size:.88rem;">Burak Şahin</span>
+                    </div>
+                  </td>
+                  <td style="color:var(--text-sec);font-size:.82rem;">ogrenci3</td>
+                  <td><span class="grade-pill" style="background:rgba(91,143,255,0.1);color:#7fb3ff;border-color:rgba(91,143,255,0.2);">Öğrenci</span></td>
+                  <td>
+                    <div style="display:flex;gap:.4rem;">
+                      <button class="btn btn-outline btn-sm" onclick="openEditModal(6, 'Burak Şahin', 'ogrenci3', '123', 'student')" title="Düzenle">✏️</button>
+                      <button class="btn btn-sm del-user-btn" style="background:rgba(255,77,106,0.12);color:var(--danger);border:1px solid rgba(255,77,106,0.25);" onclick="openDeleteModal(6, 'Burak Şahin')" title="Sil">🗑️</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Ders Listesi -->
+        <div id="dersler" class="section anim-up d4">
+          <div class="section-header">
+            <h3>📚 Açık Dersler</h3>
+            <span class="section-badge">3 ders</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kod</th>
+                  <th>Ders Adı</th>
+                  <th>Akademisyen</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="animation-delay:0.04s;">
+                  <td><span class="course-badge">BIL301</span></td>
+                  <td style="font-weight:600;font-size:.88rem;">Veri Tabanı Yönetimi</td>
+                  <td style="color:var(--text-sec);font-size:.82rem;">Dr. Ayşe Kaya</td>
+                  <td>
+                    <button class="btn btn-sm del-course-btn" style="background:rgba(255,77,106,0.12);color:var(--danger);border:1px solid rgba(255,77,106,0.25);" onclick="openDeleteCourseModal(1, 'BIL301', 'Veri Tabanı Yönetimi')" title="Dersi Sil">🗑️</button>
+                  </td>
+                </tr>
+                <tr style="animation-delay:0.08s;">
+                  <td><span class="course-badge">BIL302</span></td>
+                  <td style="font-weight:600;font-size:.88rem;">Algoritma Analizi</td>
+                  <td style="color:var(--text-sec);font-size:.82rem;">Dr. Ayşe Kaya</td>
+                  <td>
+                    <button class="btn btn-sm del-course-btn" style="background:rgba(255,77,106,0.12);color:var(--danger);border:1px solid rgba(255,77,106,0.25);" onclick="openDeleteCourseModal(2, 'BIL302', 'Algoritma Analizi')" title="Dersi Sil">🗑️</button>
+                  </td>
+                </tr>
+                <tr style="animation-delay:0.12s;">
+                  <td><span class="course-badge">BIL201</span></td>
+                  <td style="font-weight:600;font-size:.88rem;">Web Programlama</td>
+                  <td style="color:var(--text-sec);font-size:.82rem;">Prof. Mehmet Demir</td>
+                  <td>
+                    <button class="btn btn-sm del-course-btn" style="background:rgba(255,77,106,0.12);color:var(--danger);border:1px solid rgba(255,77,106,0.25);" onclick="openDeleteCourseModal(3, 'BIL201', 'Web Programlama')" title="Dersi Sil">🗑️</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         DÜZENLE MODAL
+    ══════════════════════════════════════════════ -->
+    <div id="editModal" class="modal-overlay" onclick="closeModal('editModal')">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3>✏️ Kullanıcı Düzenle</h3>
+          <button class="modal-close" onclick="closeModal('editModal')">✕</button>
+        </div>
+        <form id="editUserForm" class="modal-body">
+          <input type="hidden" id="edit_user_id">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ad Soyad</label>
+              <input type="text" id="edit_name" required>
+            </div>
+            <div class="form-group">
+              <label>Kullanıcı Adı</label>
+              <input type="text" id="edit_username" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Şifre</label>
+              <input type="text" id="edit_password" required>
+            </div>
+            <div class="form-group">
+              <label>Rol</label>
+              <select id="edit_role">
+                <option value="student">Öğrenci</option>
+                <option value="teacher">Akademisyen</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('editModal')">İptal</button>
+            <button type="submit" class="btn btn-primary" style="width:auto;">💾 Kaydet</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         DERS SİL MODAL
+    ══════════════════════════════════════════════ -->
+    <div id="deleteCourseModal" class="modal-overlay" onclick="closeModal('deleteCourseModal')">
+      <div class="modal-box" onclick="event.stopPropagation()" style="max-width:440px;">
+        <div class="modal-header">
+          <h3 style="color:var(--danger);">🗑️ Ders Sil</h3>
+          <button class="modal-close" onclick="closeModal('deleteCourseModal')">✕</button>
+        </div>
+        <div class="modal-body">
+          <div style="text-align:center;padding:1rem 0;">
+            <div style="font-size:3rem;margin-bottom:1rem;">⚠️</div>
+            <p style="font-size:1rem;font-weight:600;margin-bottom:.5rem;">
+              <span id="delete_course_label" style="color:var(--danger);"></span> dersini silmek istediğinize emin misiniz?
+            </p>
+            <p style="font-size:.82rem;color:var(--text-sec);">Bu işlem geri alınamaz. Derse ait tüm öğrenci kayıtları ve notlar da silinecektir.</p>
+          </div>
+          <form id="deleteCourseForm">
+            <input type="hidden" id="delete_course_id">
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline" onclick="closeModal('deleteCourseModal')">İptal</button>
+              <button type="submit" class="btn btn-sm" style="background:var(--danger);color:#fff;padding:.7rem 1.5rem;font-size:.875rem;">
+                🗑️ Evet, Sil
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         SİL MODAL
+    ══════════════════════════════════════════════ -->
+    <div id="deleteModal" class="modal-overlay" onclick="closeModal('deleteModal')">
+      <div class="modal-box" onclick="event.stopPropagation()" style="max-width:420px;">
+        <div class="modal-header">
+          <h3 style="color:var(--danger);">🗑️ Kullanıcı Sil</h3>
+          <button class="modal-close" onclick="closeModal('deleteModal')">✕</button>
+        </div>
+        <div class="modal-body">
+          <div style="text-align:center;padding:1rem 0;">
+            <div style="font-size:3rem;margin-bottom:1rem;">⚠️</div>
+            <p style="font-size:1rem;font-weight:600;margin-bottom:.5rem;">
+              <span id="delete_user_name" style="color:var(--danger);"></span> adlı kullanıcıyı silmek istediğinize emin misiniz?
+            </p>
+            <p style="font-size:.82rem;color:var(--text-sec);">Bu işlem geri alınamaz. Kullanıcının tüm ders ve not kayıtları da silinecektir.</p>
+          </div>
+          <form id="deleteUserForm">
+            <input type="hidden" id="delete_user_id">
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline" onclick="closeModal('deleteModal')">İptal</button>
+              <button type="submit" class="btn btn-sm" style="background:var(--danger);color:#fff;padding:.7rem 1.5rem;font-size:.875rem;">
+                🗑️ Evet, Sil
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<style>
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn .2s ease;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-box {
+  background: #0c1932;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 540px;
+  margin: 1rem;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,168,76,0.08) inset;
+  animation: fadeUp .3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Üst accent çizgisi */
+.modal-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 1.6rem;
+  border-bottom: 1px solid var(--border-dim);
+}
+.modal-header h3 { font-size: 1rem; font-weight: 700; }
+
+.modal-close {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-dim);
+  color: var(--text-sec);
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .9rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.modal-close:hover { background: rgba(255,77,106,0.15); color: var(--danger); border-color: rgba(255,77,106,0.3); }
+
+.modal-body { padding: 1.6rem; }
+.modal-footer {
+  display: flex;
+  gap: .75rem;
+  justify-content: flex-end;
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border-dim);
+}
+</style>
+
+<script>
+function openEditModal(id, name, username, password, role) {
+  document.getElementById('edit_user_id').value  = id;
+  document.getElementById('edit_name').value      = name;
+  document.getElementById('edit_username').value  = username;
+  document.getElementById('edit_password').value  = password;
+  document.getElementById('edit_role').value      = role;
+  document.getElementById('editModal').classList.add('open');
+}
+
+function openDeleteModal(id, name) {
+  document.getElementById('delete_user_id').value = id;
+  document.getElementById('delete_user_name').textContent = name;
+  document.getElementById('deleteModal').classList.add('open');
+}
+
+function openDeleteCourseModal(id, code, name) {
+  document.getElementById('delete_course_id').value = id;
+  document.getElementById('delete_course_label').textContent = code + ' – ' + name;
+  document.getElementById('deleteCourseModal').classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// Sidebar scroll fonksiyonu
+function scrollSec(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Aktif nav item güncelle
+  document.querySelectorAll('.nav-item').forEach(a => a.classList.remove('active'));
+  const link = document.querySelector(`.nav-item[onclick*="'${id}'"]`);
+  if (link) link.classList.add('active');
+}
+
+// Scroll sırasında aktif menüü güncelle
+const sections = ['dashboard','kullanicilar','dersler','kayitlar'];
+const navLinks = {
+  dashboard:    document.querySelector('.nav-item[onclick*="scrollTo"]'),
+  kullanicilar: document.querySelector('.nav-item[onclick*="kullanicilar"]'),
+  dersler:      document.querySelector('.nav-item[onclick*="dersler"]'),
+  kayitlar:     document.querySelector('.nav-item[onclick*="kayitlar"]')
+};
+window.addEventListener('scroll', () => {
+  let current = 'dashboard';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  Object.values(navLinks).forEach(a => a && a.classList.remove('active'));
+  if (navLinks[current]) navLinks[current].classList.add('active');
+});
+
+// ESC tuşuyla tüm modalleri kapat
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal('editModal');
+    closeModal('deleteModal');
+    closeModal('deleteCourseModal');
+  }
+});
+
+// Demo Form Submissions
+function showDemoAlert(message) {
+  const alertBox = document.getElementById('action-alert');
+  alertBox.innerHTML = `<div class="alert alert-success" style="margin-bottom:1.2rem;">✅ ${message} (Demo Modu)</div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('addUserForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  showDemoAlert('Yeni kullanıcı başarıyla eklendi!');
+  this.reset();
+});
+
+document.getElementById('addCourseForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  showDemoAlert('Yeni ders başarıyla eklendi!');
+  this.reset();
+});
+
+document.getElementById('enrollForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  showDemoAlert('Öğrenci derse başarıyla kaydedildi!');
+  this.reset();
+});
+
+document.getElementById('editUserForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  closeModal('editModal');
+  showDemoAlert('Kullanıcı bilgileri güncellendi!');
+});
+
+document.getElementById('deleteUserForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  closeModal('deleteModal');
+  showDemoAlert('Kullanıcı başarıyla silindi!');
+});
+
+document.getElementById('deleteCourseForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  closeModal('deleteCourseModal');
+  showDemoAlert('Ders başarıyla silindi!');
+});
+</script>
+
+</body>
+</html>

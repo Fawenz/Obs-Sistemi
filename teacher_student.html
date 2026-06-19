@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali Yılmaz – Profil | ÜniOBS</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ══ Sol Sidebar ══ -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="sb-logo-icon">🎓</div>
+      <div class="sb-logo-text">
+        <span class="sb-name">ÜniOBS</span>
+        <span class="sb-sub">Akademik Sistem</span>
+      </div>
+    </div>
+
+    <!-- Kullanıcı Bilgisi -->
+    <div class="sidebar-user">
+      <div class="sb-avatar">A</div>
+      <div class="sb-user-info">
+        <div class="sb-user-name">Dr. Ayşe Kaya</div>
+        <span class="sb-user-role">🎓 Akademisyen</span>
+      </div>
+    </div>
+
+    <!-- Navigasyon -->
+    <nav class="sidebar-nav">
+      <div class="sb-nav-label">Menü</div>
+      <a href="teacher.html" class="nav-item"><span class="icon">◀</span><span class="nav-label-text">Ders Listesi</span></a>
+    </nav>
+
+    <!-- Alt: Dönem + Çıkış -->
+    <div class="sidebar-footer">
+      <div class="sb-semester">
+        <span class="sb-semester-dot"></span>
+        2024–2025 Bahar
+      </div>
+      <a href="index.html" class="sb-logout">
+        <span>🚪</span>
+        <span>Çıkış Yap</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- ══ Ana İçerik ══ -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="page-title">
+        <h1>Öğrenci Profili</h1>
+        <p>Akademik durum detayları</p>
+      </div>
+    </div>
+
+    <!-- Öğrenci Profil Kartı -->
+    <div class="section anim-up d1" style="margin-bottom:1.6rem;">
+      <div class="section-body">
+        <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+
+          <!-- Avatar -->
+          <div style="position:relative;">
+            <div style="width:88px;height:88px;border-radius:50%;
+                        background:linear-gradient(135deg,var(--blue),#0d2145);
+                        border:3px solid var(--accent);
+                        display:flex;align-items:center;justify-content:center;
+                        font-size:2.2rem;font-weight:800;color:var(--accent);
+                        box-shadow:0 0 30px rgba(201,168,76,0.3);">
+              A
+            </div>
+            <div style="position:absolute;bottom:2px;right:2px;width:18px;height:18px;
+                        background:var(--success);border-radius:50%;border:2px solid var(--bg-dark);"></div>
+          </div>
+
+          <!-- Bilgi -->
+          <div style="flex:1;min-width:200px;">
+            <h2 style="font-size:1.5rem;font-weight:800;">Ali Yılmaz</h2>
+            <div style="display:flex;align-items:center;gap:.8rem;margin-top:.5rem;flex-wrap:wrap;">
+              <span class="course-badge" style="font-size:.75rem;">ogrenci1</span>
+              <span style="font-size:.8rem;color:var(--text-sec);">Aktif Öğrenci</span>
+              <span style="font-size:.8rem;color:var(--text-sec);">•</span>
+              <span style="font-size:.8rem;color:var(--text-sec);">2 ders</span>
+            </div>
+          </div>
+
+          <!-- Genel Ortalama -->
+          <div style="text-align:center;padding:1.2rem 2rem;
+                      background:rgba(5,11,24,0.6);border:1px solid var(--border);
+                      border-radius:16px;min-width:130px;">
+            <div style="font-size:3rem;font-weight:900;line-height:1; color:var(--success);">
+              79.8
+            </div>
+            <div style="font-size:.72rem;color:var(--text-sec);margin-top:.4rem;text-transform:uppercase;letter-spacing:.08em;">Genel Ort.</div>
+            <span class="grade-pill pass" style="margin-top:.5rem;font-size:.7rem;">Başarılı</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ders Notları -->
+    <div class="section anim-up d2">
+      <div class="section-header">
+        <h3>📋 Ders Notları &amp; Devamsızlık</h3>
+        <span class="section-badge">2 ders</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ders</th>
+              <th>Vize</th>
+              <th>Final</th>
+              <th>Proje</th>
+              <th>Sunum</th>
+              <th>Ortalama</th>
+              <th>Devamsızlık</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="animation-delay:0.07s;">
+              <td>
+                <span class="course-badge">BIL301</span>
+                <div style="font-weight:700;margin-top:.3rem;font-size:.88rem;">Veri Tabanı Yönetimi</div>
+              </td>
+              <td><span class="grade-pill">72</span></td>
+              <td><span class="grade-pill">68</span></td>
+              <td><span class="grade-pill">80</span></td>
+              <td><span class="grade-pill">75</span></td>
+              <td>
+                <span style="font-size:1.1rem;font-weight:800; color:var(--success);">71.3</span>
+                <div class="grade-bar-bg" style="margin-top:.4rem;max-width:80px;">
+                  <div class="grade-bar" style="width:71.3%; background:linear-gradient(90deg,#22d37a,#16a35a);"></div>
+                </div>
+              </td>
+              <td><span style="font-weight:700; color:var(--success);">3 gün</span></td>
+              <td><span class="grade-pill pass">✓ Geçti</span></td>
+            </tr>
+            <tr style="animation-delay:0.14s;">
+              <td>
+                <span class="course-badge">BIL302</span>
+                <div style="font-weight:700;margin-top:.3rem;font-size:.88rem;">Algoritma Analizi</div>
+              </td>
+              <td><span class="grade-pill">85</span></td>
+              <td><span class="grade-pill">90</span></td>
+              <td><span class="grade-pill">88</span></td>
+              <td><span class="grade-pill">92</span></td>
+              <td>
+                <span style="font-size:1.1rem;font-weight:800; color:var(--success);">88.3</span>
+                <div class="grade-bar-bg" style="margin-top:.4rem;max-width:80px;">
+                  <div class="grade-bar" style="width:88.3%; background:linear-gradient(90deg,#22d37a,#16a35a);"></div>
+                </div>
+              </td>
+              <td><span style="font-weight:700; color:var(--success);">1 gün</span></td>
+              <td><span class="grade-pill pass">✓ Geçti</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
